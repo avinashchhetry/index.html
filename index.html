@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Kuchupuchu 💖</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    font-family: 'Comic Sans MS', cursive;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    text-align: center;
+}
+
+.page {
+    display: none;
+    width: 90%;
+    max-width: 520px;
+    background: white;
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    position: relative;
+    z-index: 2;
+}
+
+.page.active { display: block; }
+
+h1 { color: #ff2f68; }
+p { color: #555; font-size: 16px; }
+
+.images img {
+    width: 90px;
+    margin: 5px;
+}
+
+button {
+    font-size: 18px;
+    padding: 10px 22px;
+    border-radius: 25px;
+    border: none;
+    margin: 10px;
+}
+
+#yes {
+    background: #ff2f68;
+    color: white;
+    cursor: pointer;
+}
+
+#no {
+    background: #ddd;
+    color: #666;
+    position: absolute;
+    cursor: not-allowed;
+}
+
+.big-love {
+    font-size: 42px;
+    font-weight: bold;
+    color: #e6005c;
+}
+
+.float {
+    position: absolute;
+    bottom: -30px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.9;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+<h1>Will you be my Valentine Kuchupuchu? 💘</h1>
+<div class="images">
+<img src="https://media.tenor.com/4mV1p1UeYHkAAAAC/bubu-dudu.gif">
+<img src="https://media.tenor.com/2roX3uxz_68AAAAC/teddy-bear-love.gif">
+<img src="https://media.tenor.com/qFj2eXHn7sAAAAAC/cute-love.gif">
+</div>
+<button id="yes" onclick="go2()">YES 💖</button>
+<button id="no">NO 🙈</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<div class="images">
+<img src="https://media.tenor.com/4mV1p1UeYHkAAAAC/bubu-dudu.gif">
+<img src="https://media.tenor.com/2roX3uxz_68AAAAC/teddy-bear-love.gif">
+</div>
+<p>
+You're the first person on my mind when I wake up  
+and the last one I think about before I sleep 💕  
+<br><br>
+You are a very important person in my life.  
+I never want you to doubt your place in my heart.  
+<br><br>
+You feel right to me in a way I can’t explain,  
+my <b>Kuchupuchu</b> 🥹💖
+</p>
+<button onclick="go3()">Next ➡️</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+<div class="images">
+<img src="https://media.tenor.com/4mV1p1UeYHkAAAAC/bubu-dudu.gif">
+<img src="https://media.tenor.com/2roX3uxz_68AAAAC/teddy-bear-love.gif">
+</div>
+<p>
+My eyes will never get tired of seeing you  
+and I will love you in every universe 🌌  
+<br><br>
+I will always choose you ❤️
+</p>
+<button onclick="go4()">Next ➡️</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+<div class="images">
+<img src="https://media.tenor.com/4mV1p1UeYHkAAAAC/bubu-dudu.gif">
+<img src="https://media.tenor.com/2roX3uxz_68AAAAC/teddy-bear-love.gif">
+</div>
+<p>
+You are my comfort place and you brought me peace 🕊️  
+<br>
+I wanna keep it forever my baccha 💕  
+You are perfect for me  
+<br><br>
+I feel lucky every single day to have you in my life.  
+I wanna give you all my love from all my hearts,  
+not only in your happy days but mainly in your sad days too.  
+<br><br>
+I will never let you think that I don’t love you,  
+my honey 🥹❤️
+</p>
+<button onclick="go5()">Next ➡️</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+<div class="big-love">
+I LOVE YOU MY HONEYBEE  
+<br>FROM BOTTOM OF MY HEART 💖
+</div>
+</div>
+
+<script>
+// Floating NO button
+const noBtn = document.getElementById("no");
+setInterval(() => {
+  noBtn.style.left = Math.random() * 250 + "px";
+  noBtn.style.top = Math.random() * 200 + "px";
+}, 600);
+
+// Page navigation
+function go2(){show(1,2);}
+function go3(){show(2,3);}
+function go4(){show(3,4);}
+function go5(){show(4,5);}
+
+function show(a,b){
+  document.getElementById("page"+a).classList.remove("active");
+  document.getElementById("page"+b).classList.add("active");
+  floatingLove();
+}
+
+// Floating hearts, roses & kisses
+function floatingLove(){
+  setInterval(()=>{
+    const el=document.createElement("div");
+    el.className="float";
+    el.innerHTML=["❤️","🌹","💋"][Math.floor(Math.random()*3)];
+    el.style.left=Math.random()*100+"vw";
+    el.style.fontSize=(25+Math.random()*25)+"px";
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),6000);
+  },300);
+}
+</script>
+
+</body>
+</html>
